@@ -1,2 +1,3 @@
 # path-to-success
- This is my repository for my Path-to-Success assignment
+
+A responsive front-end website built with HTML, CSS, and JavaScript.
