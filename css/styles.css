@@ -1,6 +1,5 @@
 /* ----------------------- CSS BY NAME ------------------------- */
-/* Author: Sebastian Meza-Torres 
-   Course: GIT337 */
+/* Author: Sebastian Meza-Torres */
 
 /* ----------------------- IMPORTED FONTS ------------------------- */
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Kavoon&display=swap");
@@ -382,6 +381,669 @@ footer a:visited {
   color: var(--white);
 }
 
+/* Smooth scrolling for the menu links */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Hides text visually but keeps it for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* The CSS reset removes bold from <strong>, so add it back here */
+.modal strong,
+.booking-banner strong {
+  font-weight: bold;
+}
+
+/* Stops the page behind a pop-up from scrolling */
+.modal-open {
+  overflow: hidden;
+}
+
+/* Mobile menu */
+.menu-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+nav.is-open ul {
+  display: block;
+  position: absolute;
+  top: 65px;
+  right: 0;
+  z-index: 3;
+  min-width: 220px;
+  padding: 10px 0;
+  background-color: var(--yellow);
+  border-bottom-left-radius: 15px;
+  font-weight: bold;
+}
+
+nav.is-open li a {
+  display: block;
+  padding: 12px 20px;
+  color: var(--dark-gray);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+nav.is-open li a:hover,
+nav.is-open li a:focus-visible {
+  color: var(--white);
+}
+
+/* Shared buttons */
+.btn {
+  padding: 12px 20px;
+  border-radius: 15px;
+  font-family: Inter;
+  font-size: 1em;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--purple);
+  border: 2px solid var(--purple);
+  color: var(--white);
+  box-shadow: 3px 3px 0 var(--dark-gray);
+}
+
+.btn-primary:hover {
+  background-color: var(--pink);
+  border-color: var(--pink);
+}
+
+.btn-secondary {
+  background-color: var(--white);
+  border: 2px solid var(--purple);
+  color: var(--purple);
+}
+
+.btn-secondary:hover {
+  background-color: var(--purple);
+  color: var(--white);
+}
+
+.btn:focus-visible,
+.menu-toggle:focus-visible,
+.modal-close:focus-visible,
+.edit-link:focus-visible,
+#first-step a:focus-visible {
+  outline: 3px solid var(--dark-gray);
+  outline-offset: 3px;
+}
+
+/* "Find your path" quiz button under Our Services */
+.quiz-launch {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 15px;
+  margin: 5px 15px 10px;
+  padding: 15px;
+  background-color: var(--lavender);
+  border-radius: 15px;
+  text-align: center;
+  color: var(--white);
+  font-weight: bold;
+}
+
+.btn-quiz {
+  background-color: var(--yellow);
+  border: none;
+  color: var(--dark-gray);
+  box-shadow: 3px 3px 0 var(--dark-gray);
+}
+
+.btn-quiz:hover {
+  background-color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* Pop-up window (quiz and booking) */
+.modal {
+  width: min(560px, 100%);
+  max-width: 100%;
+  max-height: min(92vh, 760px);
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 25px;
+  background-color: var(--white);
+  color: var(--dark-gray);
+  font-family: Inter;
+  box-shadow: 8px 8px 0 var(--dark-gray);
+}
+
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal::backdrop {
+  background-color: rgba(30, 30, 30, 0.7);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px 20px 15px;
+  background-color: var(--lavender);
+  color: var(--white);
+}
+
+.modal-step {
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.modal-title {
+  margin: 5px 0 0;
+  font-size: 1.6em;
+  line-height: 1.2;
+}
+
+.modal-title:focus {
+  outline: none;
+}
+
+.modal-close {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background-color: var(--white);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.6em;
+  line-height: 1;
+  color: var(--purple);
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background-color: var(--yellow);
+}
+
+.modal-progress {
+  height: 6px;
+  background-color: var(--lavender);
+}
+
+.modal-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background-color: var(--yellow);
+  transition: width 0.4s ease;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
+  line-height: 1.5;
+}
+
+.modal-header,
+.modal-progress,
+.modal-footer {
+  flex-shrink: 0;
+}
+
+.modal-body.is-entering {
+  animation: modal-slide-in 0.3s ease;
+}
+
+@keyframes modal-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.modal-intro {
+  margin-bottom: 15px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 15px 20px 20px;
+  border-top: 2px solid #eeeeee;
+}
+
+.step-error {
+  margin-bottom: 15px;
+  padding: 10px 15px;
+  background-color: #fbe6ea;
+  border-left: 5px solid var(--pink);
+  border-radius: 5px;
+  font-weight: bold;
+  color: #a3233f;
+}
+
+/* Answer choices (radio buttons styled as cards) */
+.choice-group {
+  display: grid;
+  gap: 8px;
+}
+
+.choice-category {
+  margin-top: 8px;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--purple);
+}
+
+.choice,
+.day-chip,
+.slot {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.choice input,
+.day-chip input,
+.slot input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice span {
+  display: block;
+  padding: 12px 15px;
+  border: 2px solid #dddddd;
+  border-radius: 15px;
+  font-weight: bold;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.choice:hover span {
+  border-color: var(--lavender);
+}
+
+.choice input:checked + span {
+  background-color: var(--purple);
+  border-color: var(--purple);
+  color: var(--white);
+}
+
+.choice input:focus-visible + span,
+.day-chip input:focus-visible + span,
+.slot input:focus-visible + span {
+  outline: 3px solid var(--dark-gray);
+  outline-offset: 2px;
+}
+
+/* Booking: days and times */
+.modal fieldset + fieldset {
+  margin-top: 20px;
+}
+
+.field-label {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.field-hint {
+  font-size: 0.85em;
+  font-weight: normal;
+  color: #666666;
+}
+
+.day-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 4px 8px;
+}
+
+.day-chip > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 70px;
+  padding: 10px 8px;
+  border: 2px solid #dddddd;
+  border-radius: 15px;
+}
+
+.day-name {
+  font-size: 0.8em;
+  text-transform: uppercase;
+}
+
+.day-date {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.day-chip input:checked + span {
+  background-color: var(--purple);
+  border-color: var(--purple);
+  color: var(--white);
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 8px;
+}
+
+.slot span {
+  display: block;
+  padding: 10px 5px;
+  border: 2px solid var(--teal);
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+  color: var(--dark-gray);
+}
+
+.slot:hover span {
+  background-color: #e6f4f8;
+}
+
+.slot input:checked + span {
+  background-color: var(--teal);
+  color: var(--white);
+}
+
+.slot.is-taken {
+  cursor: not-allowed;
+}
+
+.slot.is-taken span {
+  border-color: #eeeeee;
+  background-color: #f5f5f5;
+  color: #aaaaaa;
+  text-decoration: line-through;
+}
+
+.slot-empty {
+  grid-column: 1 / -1;
+  font-style: italic;
+}
+
+/* Booking: form fields */
+.field {
+  margin-bottom: 15px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #cccccc;
+  border-radius: 10px;
+  font-family: Inter;
+  font-size: 1em;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--purple);
+  outline: 3px solid var(--lavender);
+  outline-offset: 1px;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--pink);
+}
+
+.field-error {
+  min-height: 1.2em;
+  margin-top: 4px;
+  font-size: 0.9em;
+  font-weight: bold;
+  color: #a3233f;
+}
+
+/* Booking: review and confirmation */
+.review-list div {
+  padding: 10px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.review-list dt {
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+.review-list dd {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.edit-link {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: Inter;
+  font-size: 0.9em;
+  font-weight: bold;
+  color: var(--purple);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.confirmation {
+  text-align: center;
+}
+
+.confirmation-when {
+  margin-bottom: 15px;
+  padding: 20px;
+  background-color: var(--yellow);
+  border-radius: 15px;
+  font-size: 1.4em;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.demo-note {
+  margin-top: 15px;
+  font-size: 0.85em;
+  color: #666666;
+}
+
+/* Quiz result */
+.quiz-result {
+  margin-bottom: 15px;
+  padding: 20px;
+  border: 3px solid var(--purple);
+  border-radius: 15px;
+}
+
+.result-category {
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--pink);
+}
+
+.result-name {
+  margin-bottom: 10px;
+  font-family: Kavoon;
+  font-size: 1.8em;
+  line-height: 1.2;
+  color: var(--purple);
+}
+
+.result-price {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 2px dashed #dddddd;
+}
+
+/* The service card the quiz points to */
+.service.is-highlighted {
+  animation: card-glow 1s ease 3;
+}
+
+@keyframes card-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--yellow);
+  }
+  50% {
+    box-shadow: 0 0 0 8px var(--yellow);
+  }
+}
+
+.service:focus {
+  outline: none;
+}
+
+/* Booking banner under "Take the First Step Today" */
+.booking-banner {
+  grid-column: 1 / -1;
+  margin-top: 20px;
+  padding: 15px;
+  background-color: var(--white);
+  border-radius: 15px;
+  font-family: Inter;
+  color: var(--dark-gray);
+}
+
+/* Beats the white text from "#first-step p" */
+#first-step .booking-banner p {
+  color: var(--dark-gray);
+}
+
+.booking-banner[hidden] {
+  display: none;
+}
+
+.banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-small {
+  padding: 8px 14px;
+  font-size: 0.85em;
+  background-color: var(--purple);
+  border: 2px solid var(--purple);
+  color: var(--white);
+}
+
+.btn-small:hover {
+  background-color: var(--pink);
+  border-color: var(--pink);
+}
+
+.btn-ghost {
+  background-color: var(--white);
+  color: var(--purple);
+}
+
+.btn-ghost:hover {
+  color: var(--white);
+}
+
+/* Toast message */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 100;
+  width: max-content;
+  max-width: 90vw;
+  padding: 12px 20px;
+  background-color: var(--dark-gray);
+  border-radius: 15px;
+  font-family: Inter;
+  font-weight: bold;
+  color: var(--white);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-body.is-entering,
+  .service.is-highlighted {
+    animation: none;
+  }
+
+  .service.is-highlighted {
+    box-shadow: 0 0 0 6px var(--yellow);
+  }
+
+  .modal-progress span,
+  .toast,
+  .btn {
+    transition: none;
+  }
+}
+
 /* --------------------- Medium Screen Media Query --------------------- */
 @media screen and (min-width: 620px) {
   header p {
@@ -517,7 +1179,7 @@ footer a:visited {
   }
 }
 
-/* ---------------------- Xtra Large Media Query ------------------------ */
+/* ---------------------- Extra Large Media Query ------------------------ */
 @media screen and (min-width: 1280px) {
   body,
   h1 {
